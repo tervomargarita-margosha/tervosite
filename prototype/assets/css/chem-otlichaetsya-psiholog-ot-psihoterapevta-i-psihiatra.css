@@ -506,3 +506,72 @@ body:has(.gs-mapov[open]) { overflow: hidden; }
 @media (max-width: 420px) {
   .gs-door[href="#psychotherapist"] .gs-door__title { font-size: 1.75rem; }
 }
+
+/* Акварель занимает высоту прозы и свободно выходит в поля. */
+.gs-split--full-art .gs-split__grid { position: relative; isolation: isolate; }
+.gs-split--full-art .gs-split__aside,
+.gs-split--full-art .gs-length-art {
+  position: relative;
+  inset: auto;
+  align-self: stretch;
+  z-index: -1;
+}
+.gs-split--full-art .gs-split__sticky,
+.gs-split--full-art .gs-split__sticky .gs-wc {
+  position: static;
+  height: 100%;
+  margin: 0;
+  overflow: visible;
+}
+.gs-split--full-art .gs-length-art img,
+.gs-split--full-art .gs-split__sticky .gs-wc img {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: auto;
+  height: 100%;
+  max-width: 126%;
+  max-height: none;
+  transform: translateX(-50%);
+  object-fit: fill;
+  mask-image: none;
+}
+
+.gs-hero__title { font-size: calc(var(--t-hero) / 1.3); }
+.gs-cover__title { font-size: calc(var(--t-2xl) / 1.3); }
+.gs-h2, .gs-h3, .gs-mapov__title { font-size: calc(var(--t-xl) / 1.3); }
+.gs-door__title { font-size: calc(2rem / 1.3); }
+#start .gs-doors__lead { max-width: 63rem; }
+
+.gs-hero__bg img,
+.gs-inline-art .gs-wc-static img,
+.gs-flower img,
+.gs-door__img img {
+  filter: brightness(1.15);
+  mix-blend-mode: multiply;
+}
+.gs-door:hover .gs-door__img img { filter: brightness(1.15) saturate(1.15); }
+
+@media (max-width: 900px) {
+  .gs-hero__title { font-size: calc(clamp(41px, 4vw + 28px, 68px) / 1.3); }
+  .gs-split--full-art .gs-split__grid > :is(.gs-split__aside, .gs-length-art) {
+    position: absolute;
+    inset: 0 calc(-1 * var(--gut)) 0 0;
+    opacity: .23;
+    pointer-events: none;
+  }
+  .gs-split--full-art .gs-length-art img,
+  .gs-split--full-art .gs-split__sticky .gs-wc img {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    max-width: 100%;
+    transform: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .gs-door[href="#psychotherapist"] .gs-door__title { font-size: calc(1.75rem / 1.3); }
+}
+
+@media (max-width: 480px) {
+  #start .gs-doors__lead { margin-inline: calc(.5rem - var(--gut)); }
+}
