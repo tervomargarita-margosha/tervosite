@@ -457,16 +457,11 @@ body:has(.gs-mapov[open]) { overflow: hidden; }
   }
   .gs-split--painted .gs-split__body, #itog .gs-fin__text { position: relative; }
   .gs-split--inline-art .gs-split__grid { display: flex; flex-direction: column; align-items: stretch; }
-  .gs-inline-art {
-    order: -1;
-    position: sticky;
-    top: var(--gs-reading-top);
-    z-index: 1;
-    background: var(--paper);
-  }
-  .gs-inline-before { padding-top: 1.1rem; }
+  .gs-inline-art { margin-bottom: 1.1rem; }
+  .gs-inline-art .gs-wc-swap img:first-child,
+  .gs-inline-art .gs-wc-swap__b { transition: none; }
   .gs-inline-art .gs-split__sticky .gs-wc img {
-    max-height: min(30svh, calc(100dvh - var(--gs-reading-top)));
+    max-height: min(46svh, calc(100dvh - var(--gs-reading-top)));
   }
   .gs-split--inline-art .gs-inline-art .gs-wc { margin-bottom: 0; }
 

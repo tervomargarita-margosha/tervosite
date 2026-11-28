@@ -32,9 +32,12 @@
       const section = figure.closest('.gs-split--inline-art');
       section.style.setProperty('--gs-reading-top', top + 'px');
       const rail = section.querySelector('.gs-split__grid').getBoundingClientRect();
-      const distance = Math.max(rail.height - figure.getBoundingClientRect().height, 1);
-      const amount = unitInterval((top - rail.top) / distance);
-      figure.style.setProperty('--swap', amount);
+      const art = figure.getBoundingClientRect();
+      const entry = Math.min(innerHeight - art.height * .75, art.top + scrollY);
+      const amount = narrow.matches
+        ? (entry - art.top) / Math.max(entry - top, 1)
+        : (top - rail.top) / Math.max(rail.height - art.height, 1);
+      figure.style.setProperty('--swap', unitInterval(amount));
     });
 
     const flower = page.querySelector('[data-bloom]');
