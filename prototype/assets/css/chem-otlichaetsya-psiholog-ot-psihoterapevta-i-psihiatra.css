@@ -575,3 +575,5 @@ body:has(.gs-mapov[open]) { overflow: hidden; }
 @media (max-width: 480px) {
   #start .gs-doors__lead { margin-inline: calc(.5rem - var(--gut)); }
 }
+
+.gs-variant--conclusion .gs-split--full-art { padding-bottom: .5rem; }
