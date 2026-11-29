@@ -311,7 +311,7 @@ body:has(.gs-mapov[open]) { overflow: hidden; }
 .gs-split__sticky .gs-wc img { max-height: min(44rem, 70svh); object-fit: contain; }
 .gs-prose h2, .gs-prose h3 { color: var(--ink); }
 .gs-ps__inner { max-width: 44rem; }
-.gs-ps__card--return { grid-column: -2 / -1; justify-content: center; text-align: center; }
+.gs-ps__card--return { grid-column: 1 / -1; justify-content: center; text-align: center; }
 .gs-page > .gs-split:first-child, .gs-page > .gs-fin:first-child {
   padding-top: clamp(2rem, 5vw, 4rem);
 }
