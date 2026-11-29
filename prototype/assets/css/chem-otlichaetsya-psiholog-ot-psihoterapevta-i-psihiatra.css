@@ -555,15 +555,17 @@ body:has(.gs-mapov[open]) { overflow: hidden; }
   .gs-hero__title { font-size: calc(clamp(41px, 4vw + 28px, 68px) / 1.3); }
   .gs-split--full-art .gs-split__grid > :is(.gs-split__aside, .gs-length-art) {
     position: absolute;
-    inset: 0 calc(-1 * var(--gut)) 0 0;
+    inset: 0;
     opacity: .23;
     pointer-events: none;
   }
   .gs-split--full-art .gs-length-art img,
   .gs-split--full-art .gs-split__sticky .gs-wc img {
-    inset-inline-start: auto;
-    inset-inline-end: 0;
+    inset: 0;
+    width: 100%;
     max-width: 100%;
+    object-fit: contain;
+    object-position: center;
     transform: none;
   }
 }
