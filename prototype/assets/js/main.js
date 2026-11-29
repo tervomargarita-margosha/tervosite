@@ -54,6 +54,44 @@
     });
   });
 
+  // Animate the FAQ in browsers without intrinsic size transitions.
+  var nativeDisclosureMotion = CSS.supports("interpolate-size: allow-keywords") &&
+    CSS.supports("selector(details::details-content)");
+  if (!nativeDisclosureMotion && Element.prototype.animate) {
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    document.querySelectorAll("#faq details").forEach(function (details) {
+      var summary = details.querySelector("summary");
+      var animation;
+      var opening = false;
+
+      summary.addEventListener("click", function (event) {
+        if (reduceMotion.matches && !animation) return;
+        event.preventDefault();
+        var expand = animation ? !opening : !details.open;
+        var from = details.getBoundingClientRect().height;
+        if (animation) animation.cancel();
+        details.open = expand;
+        var to = details.getBoundingClientRect().height;
+        if (reduceMotion.matches) {
+          animation = null;
+          details.classList.remove("is-animating");
+          return;
+        }
+        details.open = true;
+        opening = expand;
+        details.classList.add("is-animating");
+        animation = details.animate({ height: [from + "px", to + "px"] },
+          { duration: 320, easing: "ease", fill: "both" });
+        animation.onfinish = function () {
+          details.open = expand;
+          animation.cancel();
+          animation = null;
+          details.classList.remove("is-animating");
+        };
+      });
+    });
+  }
+
   // Пояснения в схеме опор доступны мышью, с клавиатуры и по нажатию.
   var activeSupportTip = null;
   document.querySelectorAll(".support-tip").forEach(function (tip) {
