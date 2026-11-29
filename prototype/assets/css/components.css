@@ -856,7 +856,13 @@ details.limits[open] > summary .acc__chev,
 .support-tip__note b { font-weight: 600; }
 
 .session-details { display: grid; align-items: start; }
+.session-details > .acc__item { inline-size: 100%; min-inline-size: 0; }
 .session-details .acc__body { color: var(--text); }
+@media (min-width: 768px) {
+  .session-details > .acc__item > summary {
+    min-block-size: clamp(5.5rem, 16rem - 13vw, 9rem);
+  }
+}
 
 .first-consultation {
   scroll-margin-block-start: 90px; margin-bottom: var(--gap);
@@ -1085,6 +1091,7 @@ details.limits[open] > summary .acc__chev,
 /* Подложки светлых блоков главной страницы */
 #how { background: var(--cream) url("../img/values-shadows.webp") center / cover no-repeat; }
 #terms { background: var(--cream) url("../img/terms-watercolor.webp") center / cover no-repeat; }
+#faq .acc__title { font-family: var(--font-sans); font-weight: 500; }
 #faq { background: var(--cream) url("../img/faq-flowers.webp") right top / cover no-repeat; }
 
 @media (max-width: 767.98px) {
@@ -1161,8 +1168,8 @@ details.limits[open] > summary .acc__chev,
   #self-help {
     background-image: url("../img/self-help-sage.webp"), url("../img/self-help-flowers.webp");
     background-repeat: no-repeat;
-    background-position: left clamp(12px, 1.5vw, 28px) top 22%, right clamp(12px, 1.5vw, 28px) bottom 16%;
-    background-size: clamp(86px, 10vw, 160px) auto;
+    background-position: left max(14px, 50vw - 650px) top 57%, right max(14px, 50vw - 650px) top 62%;
+    background-size: clamp(130px, 14vw, 225px) auto;
   }
   #self-help > .container { padding-inline: clamp(112px, 12vw, 190px); }
 }
