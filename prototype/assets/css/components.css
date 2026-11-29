@@ -1091,7 +1091,10 @@ details.limits[open] > summary .acc__chev,
 /* Подложки светлых блоков главной страницы */
 #how { background: var(--cream) url("../img/values-shadows.webp") center / cover no-repeat; }
 #terms { background: var(--cream) url("../img/terms-watercolor.webp") center / cover no-repeat; }
-#faq .acc__title { font-family: var(--font-sans); font-weight: 500; }
+#faq .acc__title {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: clamp(19px, 18px + 0.35vw, 23px); line-height: 1.35;
+}
 #faq { background: var(--cream) url("../img/faq-flowers.webp") right top / cover no-repeat; }
 
 @media (max-width: 767.98px) {
@@ -1166,10 +1169,13 @@ details.limits[open] > summary .acc__chev,
 
 @media (min-width: 1024px) {
   #self-help {
-    background-image: url("../img/self-help-sage.webp"), url("../img/self-help-flowers.webp");
+    background-image: url("../img/self-help-sage.webp"), url("../img/self-help-flowers.webp"),
+      url("../img/self-help-wash-sage.webp"), url("../img/self-help-wash-peach.webp");
     background-repeat: no-repeat;
-    background-position: left max(14px, 50vw - 650px) top 57%, right max(14px, 50vw - 650px) top 62%;
-    background-size: clamp(130px, 14vw, 225px) auto;
+    background-position: left max(14px, 50vw - 650px) top 57%, right max(14px, 50vw - 650px) top 62%,
+      left max(0px, 50vw - 685px) top 50%, right max(0px, 50vw - 685px) top 58%;
+    background-size: clamp(130px, 14vw, 225px) auto, clamp(130px, 14vw, 225px) auto,
+      clamp(190px, 20vw, 315px) auto, clamp(190px, 20vw, 315px) auto;
   }
   #self-help > .container { padding-inline: clamp(112px, 12vw, 190px); }
 }
