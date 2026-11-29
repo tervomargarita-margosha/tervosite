@@ -1153,5 +1153,16 @@ details.limits[open] > summary .acc__chev,
 .section-seam-crossing--flat { --depth: clamp(9px, 1vw, 15px); }
 .section-seam-crossing--flat > svg { top: calc(var(--depth) * -.5); }
 
-#self-help { background: #feead1; }
+#self-help { background: var(--white); }
+#self-help .a-card { border: 1px solid var(--bronze-line); }
 #self-help.paper::before { content: none; }
+
+@media (min-width: 1024px) {
+  #self-help {
+    background-image: url("../img/self-help-sage.webp"), url("../img/self-help-flowers.webp");
+    background-repeat: no-repeat;
+    background-position: left clamp(12px, 1.5vw, 28px) top 22%, right clamp(12px, 1.5vw, 28px) bottom 16%;
+    background-size: clamp(86px, 10vw, 160px) auto;
+  }
+  #self-help > .container { padding-inline: clamp(112px, 12vw, 190px); }
+}
