@@ -1,6 +1,6 @@
 .anxiety-material {
-  --paper: #f7f1e7;
-  --paper-deep: #efe6d7;
+  --paper: #f8efe3;
+  --paper-deep: #f1e5d5;
   --ink: #2d2823;
   --ink-soft: #645a50;
   --fine-line: #af9f8d;
@@ -40,7 +40,7 @@
   object-fit: cover;
   object-position: center;
   opacity: .86;
-  filter: saturate(.77);
+  filter: sepia(.19) saturate(.85);
   mask-image: linear-gradient(transparent, #000 9%, #000 74%, transparent);
 }
 .anxiety-guide.section {
@@ -58,7 +58,7 @@
   text-wrap: pretty;
   font: 600 clamp(1.29rem, 1.13rem + .63vw, 1.65rem)/1.4 var(--font-serif);
 }
-.anxiety-intro-art { width: 100%; height: auto; object-fit: contain; }
+.anxiety-intro-art { width: 100%; height: auto; object-fit: contain; filter: sepia(.15); }
 .anxiety-section-lead {
   position: relative;
   margin-block-end: 1rem;
@@ -315,3 +315,5 @@ details[open] > summary .anxiety-mark::after { display: none; }
 @media (min-width: 570px) {
   .anxiety-scale__labels { grid-template-columns: 3fr 3fr 2fr 2fr; }
 }
+
+.anxiety-section-lead--art-right .anxiety-section-art { filter: saturate(.94); }
