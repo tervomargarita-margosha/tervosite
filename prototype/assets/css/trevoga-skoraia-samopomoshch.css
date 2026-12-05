@@ -44,6 +44,7 @@
   mask-image: linear-gradient(transparent, #000 9%, #000 74%, transparent);
 }
 .anxiety-guide.section {
+  z-index: auto;
   background: transparent;
   overflow: clip;
   padding-block: clamp(1.5rem, 3vw, 2.75rem) var(--section-y);
@@ -60,7 +61,6 @@
 .anxiety-intro-art { width: 100%; height: auto; object-fit: contain; }
 .anxiety-section-lead {
   position: relative;
-  isolation: isolate;
   margin-block-end: 1rem;
 }
 .anxiety-section-art {
@@ -68,6 +68,9 @@
   height: auto;
   object-fit: contain;
   filter: saturate(.72);
+  /* Blend the pigment into the page paper so light pixels cannot form a rim. */
+  mix-blend-mode: multiply;
+  opacity: .86;
   mask-image: linear-gradient(to right, transparent, #000 18%, #000 80%, transparent),
               linear-gradient(to bottom, transparent, #000 16%, #000 82%, transparent);
   mask-composite: intersect;
@@ -100,12 +103,13 @@
   .anxiety-intro-rail, .anxiety-section-art {
     position: absolute;
     inset: 0;
-    z-index: -1;
     width: 100%;
     height: 100%;
     opacity: .17;
     pointer-events: none;
   }
+  .anxiety-intro-rail { z-index: -1; }
+  .anxiety-section-lead > .anxiety-reading { position: relative; z-index: 1; }
   .anxiety-intro-art { height: 100%; }
 }
 .anxiety-guide [hidden] { display: none !important; }
