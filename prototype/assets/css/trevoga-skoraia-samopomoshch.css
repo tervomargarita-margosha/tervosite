@@ -15,7 +15,10 @@
 }
 .anxiety-head.page-head {
   isolation: isolate;
-  padding-block: clamp(1.45rem, 3vw, 2.65rem) clamp(1.7rem, 3.4vw, 2.8rem);
+  display: grid;
+  align-items: center;
+  min-block-size: clamp(345px, 49svh, 520px);
+  padding-block: clamp(1.75rem, 5vw, 4rem);
   color: var(--ink);
   background: transparent;
 }
@@ -31,39 +34,72 @@
 .anxiety-cover {
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 auto;
-  width: min(60%, 60rem);
+  inset: 0;
+  width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center right;
-  opacity: .82;
+  object-fit: cover;
+  object-position: center;
+  mask-image: linear-gradient(transparent, #000 9%, #000 74%, transparent);
 }
 .anxiety-guide.section {
   background: transparent;
+  overflow: clip;
   padding-block: clamp(1.5rem, 3vw, 2.75rem) var(--section-y);
   font: 400 clamp(1.02rem, .98rem + .2vw, 1.12rem)/1.7 Georgia, serif;
 }
-.anxiety-intro {
-  position: relative;
-  isolation: isolate;
-}
+.anxiety-intro-layout { isolation: isolate; }
 .anxiety-intro p:first-of-type {
   font: 600 clamp(1.25rem, 1.12rem + .56vw, 1.6rem)/1.35 var(--font-serif);
 }
-.anxiety-intro-art {
-  position: absolute;
-  z-index: -1;
-  inset: 0 auto 0 calc(100% + 1rem);
-  width: clamp(8rem, 16vw, 15rem);
-  max-width: none;
-  height: 100%;
+.anxiety-intro-art { width: 100%; height: auto; object-fit: contain; }
+.anxiety-section-lead {
+  position: relative;
+  isolation: isolate;
+  margin-block-end: 1rem;
+}
+.anxiety-section-art {
+  width: 100%;
+  height: auto;
   object-fit: contain;
-  object-position: center;
+}
+@media (min-width: 901px) {
+  .anxiety-intro-layout.container {
+    max-width: 94rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(1.6rem, 4vw, 4.5rem);
+  }
+  .anxiety-intro { max-width: 34rem; }
+  .anxiety-intro-rail { min-width: 0; contain: size; }
+  .anxiety-intro-art {
+    position: sticky;
+    top: 6rem;
+    height: min(100%, calc(100svh - 7.5rem));
+  }
+  .anxiety-section-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    align-items: center;
+    column-gap: clamp(1rem, 3vw, 2.5rem);
+  }
+  .anxiety-section-lead--art-left { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); }
+  .anxiety-section-lead--art-left .anxiety-reading { grid-area: 1 / 2; }
+  .anxiety-section-lead--art-left .anxiety-section-art { grid-area: 1 / 1; }
 }
 @media (max-width: 900px) {
-  .anxiety-head h1 { font-size: calc(clamp(41px, 4vw + 28px, 68px) / 1.3); }
-  .anxiety-cover { width: 100%; opacity: .39; }
-  .anxiety-intro-art { inset: 0; width: 100%; opacity: .15; pointer-events: none; }
+  .anxiety-head.page-head { min-block-size: clamp(260px, 39svh, 365px); }
+  .anxiety-head h1 { font-size: calc(clamp(45px, 5vw + 29px, 70px) / 1.3); }
+  .anxiety-cover { opacity: .83; }
+  .anxiety-intro-rail, .anxiety-section-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    opacity: .17;
+    pointer-events: none;
+  }
+  .anxiety-intro-art { height: 100%; }
 }
 .anxiety-guide [hidden] { display: none !important; }
 .anxiety-guide :is(summary, button, #medical-warning) { scroll-margin-block-start: 7rem; }
@@ -81,7 +117,6 @@
 .anxiety-guide .prose h3:first-child { margin-top: 0; }
 .anxiety-guide :is(h4, h5) { color: var(--ink); font: 700 var(--fs-h3)/1.17 var(--font-serif); }
 .anxiety-section { margin-block-start: clamp(2rem, 5vw, 3.8rem); }
-.anxiety-section > .anxiety-reading { margin-block-end: 1rem; }
 .anxiety-orientation details + details, .anxiety-techniques > details + details { margin-block-start: .6rem; }
 .anxiety-control {
   display: flex;
@@ -107,7 +142,28 @@
   font: 700 clamp(1.38rem, 1.2rem + .75vw, 1.75rem)/1.2 var(--font-serif);
   padding: .85rem 1.1rem;
 }
-.anxiety-panic .anxiety-control { background: var(--mist); border-color: var(--fine-line); }
+.anxiety-control--illustrated, .anxiety-control--panic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 21px;
+  gap: clamp(.4rem, 2vw, 1rem);
+}
+.anxiety-control-art {
+  width: clamp(3.55rem, 10vw, 5.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.anxiety-panic .anxiety-control {
+  background: color-mix(in oklab, var(--paper-deep) 70%, var(--white));
+  grid-template-columns: minmax(0, 1fr) minmax(4rem, 36%) 21px;
+  min-height: clamp(5.5rem, 12vw, 8.5rem);
+}
+.anxiety-control--panic .anxiety-control-art {
+  justify-self: end;
+  width: min(100%, 11rem);
+  height: clamp(3.85rem, 9vw, 7.25rem);
+  aspect-ratio: auto;
+}
 .anxiety-control:hover, .anxiety-control[aria-expanded="true"], details[open] > .anxiety-control {
   background: var(--paper-deep);
   border-color: var(--terra);
