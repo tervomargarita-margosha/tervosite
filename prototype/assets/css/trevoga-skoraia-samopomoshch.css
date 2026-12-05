@@ -58,7 +58,13 @@
   text-wrap: pretty;
   font: 600 clamp(1.29rem, 1.13rem + .63vw, 1.65rem)/1.4 var(--font-serif);
 }
-.anxiety-intro-art { width: 100%; height: auto; object-fit: contain; filter: sepia(.15); }
+.anxiety-intro-art {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: sepia(.15);
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22720%22%20height%3D%221080%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fade%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%22.81%22/%3E%3Cstop%20offset%3D%22.97%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22720%22%20height%3D%221080%22%20fill%3D%22url%28%23fade%29%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .anxiety-section-lead {
   position: relative;
   margin-block-end: 1rem;
