@@ -54,12 +54,12 @@
     });
   });
 
-  // Animate the FAQ in browsers without intrinsic size transitions.
+  // Animate the FAQ and limits in browsers without intrinsic size transitions.
   var nativeDisclosureMotion = CSS.supports("interpolate-size: allow-keywords") &&
     CSS.supports("selector(details::details-content)");
   if (!nativeDisclosureMotion && Element.prototype.animate) {
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    document.querySelectorAll("#faq details").forEach(function (details) {
+    document.querySelectorAll("#faq details, #requests details.limits").forEach(function (details) {
       var summary = details.querySelector("summary");
       var animation;
       var opening = false;
@@ -74,19 +74,20 @@
         var to = details.getBoundingClientRect().height;
         if (reduceMotion.matches) {
           animation = null;
-          details.classList.remove("is-animating");
+          details.classList.remove("is-animating", "is-closing");
           return;
         }
         details.open = true;
         opening = expand;
         details.classList.add("is-animating");
+        details.classList.toggle("is-closing", !expand);
         animation = details.animate({ height: [from + "px", to + "px"] },
           { duration: 320, easing: "ease", fill: "both" });
         animation.onfinish = function () {
           details.open = expand;
           animation.cancel();
           animation = null;
-          details.classList.remove("is-animating");
+          details.classList.remove("is-animating", "is-closing");
         };
       });
     });
