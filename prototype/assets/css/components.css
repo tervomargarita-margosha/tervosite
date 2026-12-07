@@ -145,7 +145,7 @@
 .dots--light { stroke: var(--bronze-line); }
 
 /* ---------- шапка ---------- */
-.site-header { position: relative; z-index: 20; background: var(--navy); color: var(--on-dark); border-bottom: 1px solid rgba(var(--rgb-bronze), 0.25); }
+.site-header { position: relative; z-index: 20; background: #001e46; color: var(--on-dark); border-bottom: 1px solid rgba(var(--rgb-bronze), 0.25); }
 .site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 74px; padding: 12px var(--pad-x); max-width: calc(1320px + 2 * var(--pad-x)); margin: 0 auto; }
 .brand { display: flex; flex-direction: column; gap: 3px; text-decoration: none; }
 .brand__name { font-family: var(--font-serif); font-weight: 700; font-size: 24px; line-height: 1; color: var(--on-dark); }
