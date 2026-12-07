@@ -1135,7 +1135,7 @@ details.limits[open] > summary .acc__chev,
 }
 
 /* Золотистые стыки между секциями главной */
-.home-main > .section-seam {
+:is(.home-main, .about-main) > .section-seam {
   --seam-depth: clamp(17px, 3vw, 42px);
   margin-top: calc(-1 * var(--seam-depth));
   padding-top: calc(var(--section-y) + var(--seam-depth));
@@ -1152,7 +1152,7 @@ details.limits[open] > summary .acc__chev,
     curve to 100% calc(var(--seam-depth) * .48) with 83% calc(var(--seam-depth) * .26) / 91% calc(var(--seam-depth) * .36),
     line to 100% 100%, line to 0 100%, close);
 }
-.home-main > .section-seam--slope {
+:is(.home-main, .about-main) > .section-seam--slope {
   clip-path: polygon(0 var(--seam-depth), 100% 0, 100% 100%, 0 100%);
 }
 .section-seam--straight {
@@ -1237,3 +1237,5 @@ details.limits[open] > summary .acc__chev,
   }
   #self-help > .container { padding-inline: clamp(112px, 12vw, 190px); }
 }
+
+.about-main > #contact { background: var(--navy); }
