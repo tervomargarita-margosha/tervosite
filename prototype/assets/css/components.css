@@ -523,13 +523,16 @@
 .doc__link:hover .doc__cap { text-decoration: underline; }
 .doc__thumb--scan { padding: 6px; }
 .doc__thumb--scan img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.doc__thumb--landscape {
-  aspect-ratio: 400 / 274;
-  background: transparent;
-  border: 1px solid var(--bronze-line);
-  padding: 0;
-  overflow: hidden;
+.doc__frame { aspect-ratio: 3 / 4; display: grid; align-items: center; }
+.doc__thumb--landscape { aspect-ratio: 400 / 274; }
+.education-main { position: relative; background: var(--cream); --education-diag-height: 60px; }
+@media (min-width: 1024px) { .education-main { --education-diag-height: 100px; } }
+.education-main > .page-head {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--education-diag-height) * .7), 0 100%);
 }
+.education-main > .section { background: transparent; }
+#education { padding-bottom: 0; }
+.education-ethics { padding-top: clamp(24px, 4vw, 48px); }
 .doc__cap { font-size: 12px; line-height: 1.4; color: var(--text-muted); }
 
 .doc-viewer {
