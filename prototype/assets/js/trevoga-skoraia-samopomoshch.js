@@ -55,7 +55,7 @@
     }
   }
 
-  for (const details of guide.querySelectorAll('details')) {
+  for (const details of guide.querySelectorAll('details.anxiety-disclosure')) {
     const control = details.querySelector('summary');
     addClose(details.querySelector('.anxiety-panel'), control, () => { details.open = false; });
     disclosures.set(details.id, { control, open: () => { details.open = true; } });

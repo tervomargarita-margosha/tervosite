@@ -323,3 +323,31 @@ details[open] > summary .anxiety-mark::after { display: none; }
 }
 
 .anxiety-section-lead--art-right .anxiety-section-art { filter: saturate(.94); }
+
+.thought-example > summary {
+  list-style: none;
+  min-height: 44px;
+  cursor: pointer;
+}
+.thought-example > summary::-webkit-details-marker { display: none; }
+.thought-example[open] > summary .icon { transform: rotate(180deg); }
+.thought-example__record {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: .5rem;
+}
+.thought-example__record > div {
+  grid-column: 1 / -1;
+  padding: .75rem 1rem;
+  background: var(--paper-deep);
+  border-radius: .65rem;
+}
+.thought-example__record > .thought-example__score { grid-column: auto; }
+.thought-example__record dt { font-weight: 700; }
+.thought-example__record dd { margin: .2rem 0 0; }
+.thought-example__score dd { font: 700 clamp(1.9rem, 4vw, 2.65rem)/1.1 var(--font-serif); }
+.anxiety-reading > ol > li > p { margin-block-start: .5em; }
+@media (min-width: 1050px) {
+  .anxiety-choices:has(> #thought-record) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
