@@ -54,12 +54,12 @@
     });
   });
 
-  // Animate the FAQ and limits in browsers without intrinsic size transitions.
+  // Animate the hero, FAQ and limits in browsers without intrinsic size transitions.
   var nativeDisclosureMotion = CSS.supports("interpolate-size: allow-keywords") &&
     CSS.supports("selector(details::details-content)");
   if (!nativeDisclosureMotion && Element.prototype.animate) {
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    document.querySelectorAll("#faq details, #requests details.limits").forEach(function (details) {
+    document.querySelectorAll(".hero__intro details, #faq details, #requests details.limits").forEach(function (details) {
       var summary = details.querySelector("summary");
       var animation;
       var opening = false;
