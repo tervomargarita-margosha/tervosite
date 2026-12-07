@@ -532,6 +532,13 @@
 }
 .education-main > .section { background: transparent; }
 #education { padding-bottom: 0; }
+#education .doc__thumb--scan { position: relative; }
+#education .doc__thumb--scan img {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+}
 .education-ethics { padding-top: clamp(24px, 4vw, 48px); }
 .doc__cap { font-size: 12px; line-height: 1.4; color: var(--text-muted); }
 
