@@ -525,10 +525,11 @@
 .doc__thumb--scan img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .doc__frame { aspect-ratio: 3 / 4; display: grid; align-items: center; }
 .doc__thumb--landscape { aspect-ratio: 400 / 274; }
-.education-main { position: relative; background: var(--cream); --education-diag-height: 60px; }
-@media (min-width: 1024px) { .education-main { --education-diag-height: 100px; } }
-.education-main > .page-head {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--education-diag-height) * .7), 0 100%);
+.education-main { position: relative; background: var(--cream); }
+:is(.education-main, .about-main) { --page-diag-height: 60px; }
+@media (min-width: 1024px) { :is(.education-main, .about-main) { --page-diag-height: 100px; } }
+:is(.education-main, .about-main) > .page-head {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--page-diag-height) * .7), 0 100%);
 }
 .education-main > .section { background: transparent; }
 #education { padding-bottom: 0; }
@@ -1117,7 +1118,7 @@ details.limits[open] > summary .acc__chev,
 }
 
 /* Подложки светлых блоков главной страницы */
-#how { background: var(--cream) url("../img/values-shadows.webp") center / cover no-repeat; }
+#how, .about-main { background: var(--cream) url("../img/values-shadows.webp") center / cover no-repeat; }
 #terms { background: var(--cream) url("../img/terms-watercolor.webp") center / cover no-repeat; }
 #faq .acc__title {
   font: 300 var(--fs-body)/var(--lh-body) var(--font-sans);
@@ -1248,4 +1249,7 @@ details.limits[open] > summary .acc__chev,
   #self-help > .container { padding-inline: clamp(112px, 12vw, 190px); }
 }
 
-.about-main > #contact { background: var(--navy); }
+.about-main > .about-story { background: transparent; }
+@media (max-width: 390px) {
+  .about-story__reading > h2 { font-size: clamp(28px, 8.5vw, 34px); }
+}
