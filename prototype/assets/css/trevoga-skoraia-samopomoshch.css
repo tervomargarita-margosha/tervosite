@@ -324,6 +324,12 @@ details[open] > summary .anxiety-mark::after { display: none; }
 
 .anxiety-section-lead--art-right .anxiety-section-art { filter: saturate(.94); }
 
+.anxiety-guide .prose a.thought-source {
+  font-size: calc(var(--fs-small) + 1px);
+  font-weight: 500;
+  color: var(--bronze-text);
+}
+
 .thought-example > summary {
   list-style: none;
   min-height: 44px;
