@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/cormorant-garamond-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/components.css?v=qualification-alignment">
+<link rel="stylesheet" href="assets/css/components.css?v=compact-work-terms">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#1A2A44">
 <script>document.documentElement.classList.add("js")</script>
@@ -414,7 +414,7 @@
           <div class="first-consultation__header">
             <div>
               <h3>Первичная консультация</h3>
-              <p>55&nbsp;минут · вне зависимости от&nbsp;формата</p>
+              <p class="first-consultation__duration">55&nbsp;минут · вне зависимости от&nbsp;формата</p>
             </div>
             <p class="first-consultation__price">1000&nbsp;₽</p>
           </div>
@@ -423,12 +423,9 @@
       </summary>
       <div class="first-consultation__body">
         <div class="start-layout">
-          <div>
-            <h4>Начало работы</h4>
-            <picture>
-              <img class="start-pic" src="assets/img/nachalo-raboty-480.webp" srcset="assets/img/nachalo-raboty-320.webp 320w, assets/img/nachalo-raboty-480.webp 480w, assets/img/nachalo-raboty-640.webp 640w, assets/img/nachalo-raboty-724.webp 724w" sizes="(min-width: 1024px) 440px, 300px" width="480" height="1440" alt="">
-            </picture>
-          </div>
+          <picture>
+            <img class="start-pic" src="assets/img/nachalo-raboty-480.webp" srcset="assets/img/nachalo-raboty-320.webp 320w, assets/img/nachalo-raboty-480.webp 480w" sizes="(min-width: 768px) 230px, 1px" width="480" height="1440" alt="" loading="lazy">
+          </picture>
           <div>
             <ol class="first-consultation__steps">
             <li><h4>Переписка</h4><p>Можно в&nbsp;нескольких предложениях описать, что&nbsp;вас&nbsp;беспокоит, и&nbsp;задать вопросы, которые важны вам&nbsp;перед началом работы. Если&nbsp;сложно сформулировать, хватит и&nbsp;пары слов, даже «не&nbsp;понимаю, что&nbsp;со&nbsp;мной, но&nbsp;<span class="nw">что-то</span> не&nbsp;так». Если&nbsp;запрос не&nbsp;в&nbsp;моих компетенциях, я&nbsp;скажу об&nbsp;этом сразу и&nbsp;подскажу, к&nbsp;какому специалисту обратиться. Затем договариваемся о&nbsp;времени и&nbsp;формате первой&nbsp;встречи.</p>
@@ -444,34 +441,32 @@
       </div>
     </details>
     <div class="prices" id="fees">
-      <div class="card"><div class="price"><h3>Онлайн</h3><p class="price__sub">в&nbsp;Яндекс Телемосте</p><p class="price__val">2700&nbsp;₽</p></div></div>
-      <div class="card"><div class="price"><h3>Очно</h3><p class="price__sub"><span class="nw">Санкт-Петербург</span>, Думская ул., 5/22, м.&nbsp;Невский проспект и&nbsp;Гостиный&nbsp;двор</p><p class="price__val">3200&nbsp;₽</p></div></div>
-      <div class="card"><div class="price"><h3>Для&nbsp;студентов</h3><p class="price__sub">вне зависимости от&nbsp;формата</p><p class="price__val">2000&nbsp;₽</p></div></div>
-      <div class="card"><div class="price"><h3>Для&nbsp;получающих государственную социальную&nbsp;помощь</h3><p class="price__sub">вне зависимости от&nbsp;формата</p><p class="price__val">1500&nbsp;₽</p></div></div>
-      <div class="card"><div class="price" style="gap: 14px"><span class="ring"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p class="h3">Будни, <span class="nw">11:00–20:00</span>&nbsp;по&nbsp;Москве</p><p class="price__sub">Сессия длится 55&nbsp;минут</p></div></div>
-      <div class="card"><div class="price"><h3>Перенос и&nbsp;отмена не&nbsp;позже чем&nbsp;за&nbsp;24&nbsp;часа</h3><p class="price__sub">Если планы изменятся, я верну предоплату при отмене встречи не&nbsp;позже чем за&nbsp;24&nbsp;часа до&nbsp;её начала.</p></div></div>
-    </div>
-    <details class="acc__item meeting-formats" id="formats">
-      <summary><span class="acc__title">Кабинет и&nbsp;формат онлайн-встреч</span><span class="acc__chev" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-      <div class="acc__body">
-    <div class="grid grid--2">
-      <article class="card"><h3>Онлайн в&nbsp;Яндекс Телемосте</h3><p><span class="nw">Онлайн-встречи</span> проходят с&nbsp;включенными камерой и&nbsp;микрофоном у&nbsp;обоих, клиенту необходимо организовать себе уединенное пространство на&nbsp;время&nbsp;встречи.</p></article>
-      <article class="card"><h3>Очно в&nbsp;Санкт-Петербурге</h3><p>Думская ул., 5/22, м.&nbsp;Невский проспект и&nbsp;Гостиный двор.</p></article>
-    </div>
-    <p style="margin-top: var(--gap)">Консультации проходят по будням с 11:00 до 20:00 по московскому времени. О конкретном времени договариваемся в переписке.</p>
-    <div class="place">
-      <figure class="photo">
-        <img src="assets/img/kabinet-800.webp" srcset="assets/img/kabinet-480.webp 480w, assets/img/kabinet-800.webp 800w, assets/img/kabinet-1000.webp 1000w" sizes="(min-width: 1024px) 560px, 46vw" width="800" height="534" alt="Кабинет на Думской улице: кресла, диван, мягкий свет" loading="lazy" decoding="async">
-      </figure>
-      <a class="map" href="https://yandex.ru/maps/2/saint-petersburg/?text=%D0%94%D1%83%D0%BC%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%205%2F22" rel="noopener" aria-label="Думская улица, 5/22 – открыть на Яндекс Картах">
-        <svg class="map__bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="rgba(181,139,92,0.45)" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-20 90 L420 60"/><path d="M-20 210 L420 190"/><path d="M120 -20 L150 320"/><path d="M290 -20 L270 320"/></g><path d="M-20 140 C 100 130, 220 160, 420 120" stroke="rgba(26,42,68,0.18)" stroke-width="16" fill="none"/></svg>
-        <span class="map__pin" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
-        <span class="map__cap">Думская ул., 5/22 · открыть на&nbsp;Яндекс Картах</span>
-      </a>
-    </div>
-        <button class="btn btn--white disclosure-close" type="button" data-close-details>Свернуть</button>
+      <div class="card">
+        <dl class="price">
+          <div class="price__row">
+            <dt><strong>Онлайн в&nbsp;Яндекс Телемосте</strong></dt>
+            <dd class="price__val">2700&nbsp;₽</dd>
+          </div>
+          <div class="price__row">
+            <dt><strong>Очно</strong><span class="price__sub"><span class="nw">Санкт-Петербург</span>, Думская ул., 5/22, м.&nbsp;Невский проспект и&nbsp;Гостиный двор</span></dt>
+            <dd class="price__val">3200&nbsp;₽</dd>
+          </div>
+        </dl>
       </div>
-    </details>
+      <div class="card">
+        <h3 class="prices__title">Вне зависимости от&nbsp;формата</h3>
+        <dl class="price">
+          <div class="price__row">
+            <dt>Для студентов</dt>
+            <dd class="price__val">2000&nbsp;₽</dd>
+          </div>
+          <div class="price__row">
+            <dt>Для получающих государственную социальную помощь</dt>
+            <dd class="price__val">1500&nbsp;₽</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
   </div>
 </section>
 
