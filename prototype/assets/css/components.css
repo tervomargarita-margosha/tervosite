@@ -274,7 +274,7 @@
   content: "";
   position: absolute; inset: 0; pointer-events: none;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--video-seam)), 0 100%);
-  background: var(--navy) url("../img/hero-watercolor-clean.webp") left top / cover no-repeat;
+  background: var(--navy) url("../img/hero-watercolor-mobile.webp") left top / cover no-repeat;
 }
 .hero-seam {
   position: absolute; inset: auto 0 0; z-index: 1; width: 100%; height: var(--video-seam);
@@ -283,7 +283,10 @@
 .hero-seam path + path { stroke: var(--bronze-on-dark); stroke-width: 1.3px; opacity: .85; }
 .home-intro .hero__lighting { display: none; }
 @media (min-width: 1024px) {
-  .home-intro .hero::before { background-position: right bottom; }
+  .home-intro .hero::before {
+    background-image: url("../img/hero-watercolor-desktop.webp");
+    background-position: right bottom;
+  }
 }
 .video-section {
   margin-top: calc(-1px - var(--video-seam));
@@ -492,7 +495,7 @@
 
 /* ---------- квалификация ---------- */
 #qualification {
-  --qualification-art: url("../img/qualification-watercolor.png");
+  --qualification-art: url("../img/qualification-watercolor.webp");
   --qualification-edge: #fde6d4;
   padding-block: clamp(38px, 4.5vw, 72px);
   background:
@@ -502,7 +505,7 @@
 }
 @media (max-width: 767.98px) {
   #qualification {
-    --qualification-art: url("../img/qualification-watercolor-mobile.png");
+    --qualification-art: url("../img/qualification-watercolor-mobile.webp");
     --qualification-edge: #fdebd4;
   }
 }
