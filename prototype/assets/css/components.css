@@ -366,7 +366,7 @@
   --wave-clearance: clamp(28px, 2.8vw, 42px);
   --request-inset: clamp(18px, 2.35vw, 32px);
   --request-gap: 12px;
-  --request-card-background: linear-gradient(120deg, #FFF4EA, var(--cream));
+  --request-beige: #fae2d1;
   isolation: isolate;
   color: var(--on-dark);
   margin-top: -2px;
@@ -394,7 +394,12 @@
 @media (min-width: 1024px) {
   #requests > .container { max-width: calc(800px + 2 * var(--pad-x)); }
 }
-#req-title { color: var(--on-dark); }
+#req-title, #qual-title {
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+#req-title { color: var(--request-beige); }
 .requests-wave, .requests-branch, .limits__branch, .requests-stars {
   position: absolute; pointer-events: none;
 }
@@ -521,8 +526,7 @@
 .edu__title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(22px, 21.3px + 0.19vw, 25px); line-height: 1.2; color: var(--navy); }
 .edu__sub { margin-top: 4px; font-size: var(--fs-small); line-height: 1.5; color: var(--text-muted); }
 @media (min-width: 1024px) { .edu li { padding: 16px 0; } }
-.qual-more { margin-top: 24px; padding-top: 22px; border-top: 1px solid rgba(var(--rgb-bronze), 0.3); }
-.qual-more p { margin-bottom: 4px; }
+.qual-more { margin-top: 16px; }
 .qual-photo { aspect-ratio: 4 / 3; }
 .qual-photo img { object-position: 50% 30%; }
 @media (min-width: 1024px) { .qual-photo { aspect-ratio: 1 / 1; } }
@@ -863,7 +867,6 @@ details.limits.is-closing .limits__branch-clip { opacity: 0; }
 .first-consultation[open] > summary .acc__chev { transform: rotate(180deg); }
 
 #qualification .lead { max-width: 68ch; }
-#qualification .qual-more { padding-top: 12px; }
 
 .support-tip { position: relative; }
 .support--home {
@@ -1013,7 +1016,7 @@ details.limits.is-closing .limits__branch-clip { opacity: 0; }
 .limits, .request-group {
   border-radius: 18px;
   color: var(--navy);
-  background: var(--request-card-background);
+  background: var(--request-beige);
   box-shadow: var(--sh-item);
 }
 #requests .limits { background: #092a55; color: var(--on-dark); }
