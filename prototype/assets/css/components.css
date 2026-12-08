@@ -390,6 +390,9 @@
   mask-image: linear-gradient(transparent, #000 76%);
 }
 #requests > .container { z-index: 4; }
+@media (min-width: 1024px) {
+  #requests > .container { max-width: calc(800px + 2 * var(--pad-x)); }
+}
 #req-title { color: var(--on-dark); }
 .requests-wave, .requests-branch, .limits__branch, .requests-stars {
   position: absolute; pointer-events: none;
@@ -448,7 +451,7 @@
 }
 
 .limits {
-  position: relative; isolation: isolate; overflow: visible; z-index: 5; margin-top: 12px;
+  position: relative; isolation: isolate; overflow: visible; z-index: 5; margin-top: 20px;
 }
 .limits > :not(.limits__branch-clip) { position: relative; z-index: 2; }
 .limits__body { padding: 0 var(--request-inset) var(--request-inset); }
@@ -820,15 +823,15 @@ a.a-card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; 
   --summary-padding: clamp(12px, 1.35vw, 18px);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: var(--summary-padding) var(--request-inset);
-  min-height: 44px; border-radius: inherit;
+  min-height: 54px; border-radius: inherit;
   font: 600 var(--fs-h3)/1.15 var(--font-serif);
 }
-@media (max-width: 479.98px) {
-  #requests details > summary { min-height: calc(2lh + 2 * var(--summary-padding)); }
+@media (max-width: 767.98px) {
+  #requests details > summary { --summary-padding: 10px; }
 }
 #requests details > summary:focus-visible { outline-color: var(--navy); outline-offset: -4px; }
 #requests details > summary h3 { margin: 0; font: inherit; }
-#requests details > summary .acc__chev { width: 32px; height: 32px; }
+#requests details > summary .acc__chev { width: 24px; height: 24px; box-shadow: none; }
 @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
   @media (prefers-reduced-motion: no-preference) {
     :is(.hero__intro details, #requests details, .session-details details, #terms details, #faq details)::details-content {
@@ -1007,7 +1010,7 @@ details.limits.is-closing .limits__branch-clip { opacity: 0; }
 .req-groups, ul.request-group__body { display: grid; margin: 0; padding: 0; list-style: none; }
 .req-groups { gap: 12px; }
 .limits, .request-group {
-  border-radius: var(--r-card);
+  border-radius: 18px;
   color: var(--navy);
   background: var(--request-card-background);
   box-shadow: var(--sh-item);
