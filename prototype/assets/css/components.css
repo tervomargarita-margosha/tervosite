@@ -846,7 +846,8 @@ a.a-card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; 
 }
 #requests details > summary:focus-visible { outline-color: var(--navy); outline-offset: -4px; }
 #requests details > summary h3 { margin: 0; font: inherit; color: inherit; }
-#requests details > summary .acc__chev { width: 24px; height: 24px; box-shadow: none; }
+#requests details > summary .acc__chev,
+.first-consultation__toggle .acc__chev { width: 24px; height: 24px; box-shadow: none; }
 @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
   @media (prefers-reduced-motion: no-preference) {
     :is(.hero__intro details, #requests details, .session-details details, #terms details, #faq details)::details-content {
@@ -874,7 +875,7 @@ details.limits.is-closing .limits__branch-clip { opacity: 0; }
   details.limits.is-closing .limits__branch-clip { transition: opacity 210ms ease; }
 }
 #requests details[open]:not(.is-closing) > summary .acc__chev,
-.first-consultation[open] > summary .acc__chev { transform: rotate(180deg); }
+.first-consultation[open]:not(.is-closing) > summary .acc__chev { transform: rotate(180deg); }
 
 #qualification .lead { max-width: 68ch; font-size: 1rem; }
 
@@ -934,6 +935,15 @@ details.limits.is-closing .limits__branch-clip { opacity: 0; }
 }
 @media (min-width: 1200px) { .first-consultation { scroll-margin-block-start: 0; } }
 .first-consultation > summary { border-radius: var(--r-card); }
+.first-consultation > summary,
+.first-consultation .disclosure-close { -webkit-tap-highlight-color: transparent; }
+.first-consultation > summary:focus-visible,
+.first-consultation .disclosure-close:focus-visible { outline: none; }
+.first-consultation > summary:focus-visible .first-consultation__toggle,
+.first-consultation .disclosure-close:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
 .first-consultation__header, .first-consultation__body {
   background: var(--grad-dark-plate); color: var(--on-dark); border-radius: var(--r-card);
   box-shadow: var(--sh-dark-plate);
@@ -1152,7 +1162,8 @@ details.limits.is-closing .limits__branch-clip { opacity: 0; }
   opacity: 1;
   mix-blend-mode: normal;
 }
-#faq .acc__item.is-animating, #requests details.is-animating { overflow: hidden; }
+#faq .acc__item.is-animating, #requests details.is-animating,
+.first-consultation.is-animating { overflow: hidden; }
 
 @media (max-width: 767.98px) {
   #faq { background: var(--cream) url("../img/terms-watercolor.webp") center top / 100% auto no-repeat; }

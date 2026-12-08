@@ -49,17 +49,22 @@
     var details = button.closest("details");
     var summary = details.querySelector("summary");
     button.addEventListener("click", function () {
+      if (details === firstConsultation) {
+        summary.focus({ preventScroll: !button.matches(":focus-visible") });
+        summary.click();
+        return;
+      }
       details.open = false;
       summary.focus();
     });
   });
 
-  // Animate the hero, FAQ and request panels in browsers without intrinsic size transitions.
+  // Animate disclosures in browsers without intrinsic size transitions.
   var nativeDisclosureMotion = CSS.supports("interpolate-size: allow-keywords") &&
     CSS.supports("selector(details::details-content)");
   if (!nativeDisclosureMotion && Element.prototype.animate) {
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    document.querySelectorAll(".hero__intro details, #faq details, #requests details").forEach(function (details) {
+    document.querySelectorAll(".hero__intro details, #faq details, #requests details, .first-consultation").forEach(function (details) {
       var summary = details.querySelector("summary");
       var animation;
       var opening = false;
