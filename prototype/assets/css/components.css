@@ -400,9 +400,9 @@
 .requests-wave__line--fine { stroke-width: .9px; opacity: .8; }
 .requests-branch {
   top: clamp(-12px, calc(3.5714vw - 39.43px), 12px); right: -24px;
-  width: clamp(290px, 37.5vw, 540px); transform: rotate(-8deg); z-index: 2;
+  width: clamp(290px, 37.5vw, 540px); transform: rotate(-8deg); opacity: .8; z-index: 2;
 }
-.requests-stars { inset: 0; z-index: 2; }
+.requests-stars { inset: 0; opacity: .75; z-index: 2; }
 .requests-star {
   position: absolute; left: var(--x); top: var(--y); width: calc(var(--size) * 1.5);
   transform: translate(-50%, -50%);
@@ -446,11 +446,9 @@
   flex: none; width: 13px; height: 13px; margin-top: 0.4em;
   border: 1px solid var(--bronze-text); border-radius: 50%;
 }
-.req-note { margin: 24px 0 28px; }
-@media (min-width: 1024px) { .req-note { margin: 26px 0 34px; } }
 
 .limits {
-  position: relative; isolation: isolate; overflow: visible; z-index: 5;
+  position: relative; isolation: isolate; overflow: visible; z-index: 5; margin-top: 12px;
 }
 .limits > :not(.limits__branch-clip) { position: relative; z-index: 2; }
 .limits__body { padding: 0 var(--request-inset) var(--request-inset); }
@@ -823,6 +821,7 @@ a.a-card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; 
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: var(--summary-padding) var(--request-inset);
   min-height: 44px; border-radius: inherit;
+  font: 700 var(--fs-h3)/1.15 var(--font-serif);
 }
 @media (max-width: 479.98px) {
   #requests details > summary { min-height: calc(2lh + 2 * var(--summary-padding)); }
@@ -1005,7 +1004,7 @@ details.limits.is-closing .limits__branch-clip { opacity: 0; }
 }
 
 /* Группы запросов с примерами */
-.req-groups, .request-group__body { display: grid; margin: 0; padding: 0; list-style: none; }
+.req-groups, ul.request-group__body { display: grid; margin: 0; padding: 0; list-style: none; }
 .req-groups { gap: 12px; }
 .limits, .request-group {
   border-radius: var(--r-card);
@@ -1013,13 +1012,12 @@ details.limits.is-closing .limits__branch-clip { opacity: 0; }
   background: var(--request-card-background);
   box-shadow: var(--sh-item);
 }
-.request-group__body { gap: 8px; padding: 0 var(--request-inset) var(--request-inset); }
+.request-group .request-group__body { margin: 0; gap: 8px; padding: 0 var(--request-inset) var(--request-inset); }
 .request-group__body > li { padding-inline-start: 1em; position: relative; }
 .request-group__body > li::before {
   content: ""; position: absolute; inset-inline-start: 0; top: .62em;
   width: .32em; height: .32em; border: 1px solid var(--bronze-text); border-radius: 50%;
 }
-.req-note p + p { margin-top: 8px; }
 
 /* Психологический контракт */
 .contract-page { padding-block: var(--section-y); }
@@ -1128,7 +1126,7 @@ details.limits.is-closing .limits__branch-clip { opacity: 0; }
 /* Подложки светлых блоков главной страницы */
 #how, .about-main { background: var(--cream) url("../img/values-shadows.webp") center / cover no-repeat; }
 #terms { background: var(--cream) url("../img/terms-watercolor.webp") center / cover no-repeat; }
-#faq .acc__title, #requests details > summary {
+#faq .acc__title {
   font: 300 var(--fs-body)/var(--lh-body) var(--font-sans);
 }
 #faq .acc__body::before {
