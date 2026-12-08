@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/cormorant-garamond-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/components.css?v=compact-work-terms">
+<link rel="stylesheet" href="assets/css/components.css?v=work-terms-pricing-layout">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#1A2A44">
 <script>document.documentElement.classList.add("js")</script>
@@ -426,14 +426,14 @@
           <picture>
             <img class="start-pic" src="assets/img/nachalo-raboty-480.webp" srcset="assets/img/nachalo-raboty-320.webp 320w, assets/img/nachalo-raboty-480.webp 480w" sizes="(min-width: 768px) 230px, 1px" width="480" height="1440" alt="" loading="lazy">
           </picture>
-          <div>
-            <ol class="first-consultation__steps">
+          <ol class="first-consultation__steps">
             <li><h4>Переписка</h4><p>Можно в&nbsp;нескольких предложениях описать, что&nbsp;вас&nbsp;беспокоит, и&nbsp;задать вопросы, которые важны вам&nbsp;перед началом работы. Если&nbsp;сложно сформулировать, хватит и&nbsp;пары слов, даже «не&nbsp;понимаю, что&nbsp;со&nbsp;мной, но&nbsp;<span class="nw">что-то</span> не&nbsp;так». Если&nbsp;запрос не&nbsp;в&nbsp;моих компетенциях, я&nbsp;скажу об&nbsp;этом сразу и&nbsp;подскажу, к&nbsp;какому специалисту обратиться. Затем договариваемся о&nbsp;времени и&nbsp;формате первой&nbsp;встречи.</p>
                 <p class="steps__note">Если&nbsp;вам&nbsp;менее 18&nbsp;лет, до&nbsp;начала работы нужно, чтобы&nbsp;родители подписали согласие на&nbsp;нее.</p></li>
             <li><h4>Первичная консультация: 55&nbsp;минут, 1000&nbsp;₽</h4><p>Говорим о&nbsp;том, что&nbsp;вас&nbsp;беспокоит: как&nbsp;давно, в&nbsp;каких ситуациях, как&nbsp;это&nbsp;сказывается на&nbsp;вашей жизни. Можно говорить в&nbsp;своем темпе и&nbsp;не&nbsp;отвечать на&nbsp;то, о&nbsp;чем&nbsp;пока не&nbsp;хочется. Вместе формулируем, к&nbsp;чему вы&nbsp;хотели&nbsp;бы прийти, и&nbsp;обсуждаем, что&nbsp;работа может дать, а&nbsp;что&nbsp;нет. После встречи вы&nbsp;спокойно решаете, продолжать&nbsp;ли. Первая встреча ни&nbsp;к&nbsp;чему не&nbsp;обязывает.</p></li>
             <li><h4>Психологический контракт</h4><p><a href="psihologicheskiy-kontrakt/">Подробнее о психологическом контракте</a></p><p>Договариваемся о&nbsp;том, какой вклад в&nbsp;работу будет внесен с&nbsp;вашей и&nbsp;с&nbsp;моей стороны, какие условия нам необходимо соблюсти для&nbsp;успешной&nbsp;работы.</p></li>
             <li><h4>Дальнейшая работа</h4><p>Встречаемся регулярно и&nbsp;движемся к&nbsp;цели, которую сформулировали вместе. Цель может меняться, и&nbsp;это&nbsp;нормально. Время от&nbsp;времени сверяемся, что&nbsp;происходит и&nbsp;подходит&nbsp;ли вам&nbsp;работа.</p></li>
-            </ol>
+          </ol>
+          <div class="first-consultation__footer">
             <div class="plate-dark steps__prepay"><p class="plate-phrase">Запись утверждается по стопроцентной предоплате</p></div>
             <button class="first-consultation__toggle disclosure-close" type="button" data-close-details>Свернуть<span class="acc__chev" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
           </div>
@@ -442,9 +442,10 @@
     </details>
     <div class="prices" id="fees">
       <div class="card">
+        <h3 class="prices__title">Базовая стоимость</h3>
         <dl class="price">
           <div class="price__row">
-            <dt><strong>Онлайн в&nbsp;Яндекс Телемосте</strong></dt>
+            <dt><strong>Онлайн</strong><span class="price__sub">в&nbsp;Яндекс Телемосте</span></dt>
             <dd class="price__val">2700&nbsp;₽</dd>
           </div>
           <div class="price__row">
@@ -454,14 +455,15 @@
         </dl>
       </div>
       <div class="card">
-        <h3 class="prices__title">Вне зависимости от&nbsp;формата</h3>
+        <h3 class="prices__title">Льготная стоимость</h3>
+        <p class="price__sub prices__note">Вне зависимости от&nbsp;формата</p>
         <dl class="price">
           <div class="price__row">
-            <dt>Для студентов</dt>
+            <dt><strong>Для студентов</strong></dt>
             <dd class="price__val">2000&nbsp;₽</dd>
           </div>
           <div class="price__row">
-            <dt>Для получающих государственную социальную помощь</dt>
+            <dt><strong>Для получающих государственную социальную помощь</strong></dt>
             <dd class="price__val">1500&nbsp;₽</dd>
           </div>
         </dl>
