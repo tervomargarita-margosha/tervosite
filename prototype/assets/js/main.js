@@ -59,6 +59,21 @@
     });
   });
 
+  // During the transition, keep the viewport from anchoring to content below the panel.
+  var requests = document.getElementById("requests");
+  if (requests) {
+    var anchorTimer;
+    var pageRoot = document.documentElement;
+    requests.addEventListener("click", function (event) {
+      if (!event.target.closest("details > summary")) return;
+      pageRoot.classList.add("is-request-panel-toggling");
+      window.clearTimeout(anchorTimer);
+      anchorTimer = window.setTimeout(function () {
+        pageRoot.classList.remove("is-request-panel-toggling");
+      }, 400);
+    }, true);
+  }
+
   // Animate disclosures in browsers without intrinsic size transitions.
   var nativeDisclosureMotion = CSS.supports("interpolate-size: allow-keywords") &&
     CSS.supports("selector(details::details-content)");

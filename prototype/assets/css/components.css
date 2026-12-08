@@ -364,6 +364,7 @@
   --requests-edge-height: clamp(150px, 16vw, 230px);
   --requests-edge: var(--requests-art) center bottom / 100% calc(2 * var(--requests-edge-height)) no-repeat;
 }
+html.is-request-panel-toggling { overflow-anchor: none; }
 #requests {
   --wave-height: clamp(52px, 6.4vw, 106px);
   --wave-clearance: clamp(28px, 2.8vw, 42px);
@@ -375,7 +376,6 @@
   margin-top: -2px;
   padding: calc(var(--wave-height) + var(--wave-clearance)) 0 28px;
   background: var(--navy);
-  overflow-anchor: none;
 }
 /* Keep each wash at a fixed scale while the space between them grows. */
 #requests::before, #requests::after {
