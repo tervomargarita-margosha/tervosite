@@ -365,7 +365,7 @@
   --wave-height: clamp(52px, 6.4vw, 106px);
   --wave-clearance: clamp(28px, 2.8vw, 42px);
   --request-inset: clamp(18px, 2.35vw, 32px);
-  --request-card-background: linear-gradient(120deg, #FFF4EA, var(--cream));
+  --request-card-background: linear-gradient(120deg, rgb(255 244 234 / .88), rgb(249 246 240 / .82));
   isolation: isolate;
   color: var(--on-dark);
   margin-top: -2px;
@@ -451,7 +451,7 @@
 }
 
 .limits {
-  position: relative; isolation: isolate; overflow: visible; z-index: 5; margin-top: 20px;
+  position: relative; isolation: isolate; overflow: visible; z-index: 5; margin-top: 32px;
 }
 .limits > :not(.limits__branch-clip) { position: relative; z-index: 2; }
 .limits__body { padding: 0 var(--request-inset) var(--request-inset); }
