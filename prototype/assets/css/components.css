@@ -395,7 +395,7 @@
   #requests > .container { max-width: calc(800px + 2 * var(--pad-x)); }
 }
 #req-title, #qual-title {
-  font-size: var(--fs-h3);
+  font-size: clamp(30px, 26px + 0.9vw, 38px);
   line-height: 1.15;
   margin-bottom: clamp(16px, 2vw, 24px);
 }
