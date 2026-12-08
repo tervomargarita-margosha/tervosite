@@ -178,6 +178,36 @@
   .site-nav li a { display: flex; align-items: center; min-height: 48px; font-size: 17px; border-bottom: 1px solid rgba(var(--rgb-cream), 0.07); }
   .site-nav .btn { margin-top: 16px; width: 100%; }
 }
+@media (max-width: 1023.98px) {
+  .js .home-page .site-header { z-index: 40; }
+  .js .home-page .site-header__bar {
+    --menu-top: max(14px, env(safe-area-inset-top));
+    --menu-right: max(var(--pad-x), env(safe-area-inset-right));
+    padding-inline-end: calc(var(--menu-right) + 62px);
+  }
+  .js .home-page .menu-toggle {
+    position: fixed;
+    top: var(--menu-top); right: var(--menu-right);
+    z-index: 1;
+    background: #001e46;
+    box-shadow: 0 0 0 1px var(--bronze-line);
+  }
+  .js .home-page .site-nav {
+    position: fixed;
+    top: calc(var(--menu-top) + 58px);
+    left: max(var(--pad-x), env(safe-area-inset-left));
+    right: var(--menu-right);
+    max-height: calc(100vh - var(--menu-top) - 74px);
+    max-height: calc(100dvh - var(--menu-top) - 74px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 16px 16px;
+    border-radius: 18px;
+    background: #001e46;
+    box-shadow: var(--sh-dark-plate);
+  }
+  .js .home-page .site-nav ul { border-top: 0; }
+}
 @media (min-width: 1200px) {
   html { scroll-padding-top: 96px; }
   body { overflow-x: clip; }
