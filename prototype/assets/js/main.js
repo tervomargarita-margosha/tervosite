@@ -54,12 +54,12 @@
     });
   });
 
-  // Animate the hero, FAQ and limits in browsers without intrinsic size transitions.
+  // Animate the hero, FAQ and request panels in browsers without intrinsic size transitions.
   var nativeDisclosureMotion = CSS.supports("interpolate-size: allow-keywords") &&
     CSS.supports("selector(details::details-content)");
   if (!nativeDisclosureMotion && Element.prototype.animate) {
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    document.querySelectorAll(".hero__intro details, #faq details, #requests details.limits").forEach(function (details) {
+    document.querySelectorAll(".hero__intro details, #faq details, #requests details").forEach(function (details) {
       var summary = details.querySelector("summary");
       var animation;
       var opening = false;
@@ -174,21 +174,6 @@
     };
     measureHeader();
     if ("ResizeObserver" in window) new ResizeObserver(measureHeader).observe(header);
-  }
-
-  // Переносим нижний край акварели на фон «Квалификации» в том же масштабе.
-  var requestsSection = document.getElementById("requests");
-  var qualification = document.getElementById("qualification");
-  if (requestsSection && qualification && "ResizeObserver" in window &&
-      CSS.supports("mask-image", "linear-gradient(transparent, black)")) {
-    var alignQualificationTexture = function () {
-      var requestsBackground = getComputedStyle(requestsSection).background;
-      qualification.style.setProperty("--qualification-transition-background", requestsBackground);
-      qualification.style.setProperty("--qualification-transition-height", requestsSection.getBoundingClientRect().height + "px");
-    };
-    alignQualificationTexture();
-    new ResizeObserver(alignQualificationTexture).observe(requestsSection);
-    qualification.classList.add("has-texture-transition");
   }
 
   // Обложка видео-знакомства становится интерактивной после загрузки скрипта.
