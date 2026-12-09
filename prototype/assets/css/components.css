@@ -428,7 +428,7 @@ html.is-request-panel-toggling { overflow-anchor: none; }
 @media (min-width: 1024px) {
   #requests > .container, #qualification > .container { max-width: calc(800px + 2 * var(--pad-x)); }
 }
-#req-title, #qual-title, #terms-title, #values-title {
+#req-title, #qual-title, #terms-title, #values-title, #sess-title {
   font-size: clamp(30px, 26px + 0.9vw, 38px);
   line-height: 1.15;
   margin-bottom: clamp(16px, 2vw, 24px);
@@ -888,14 +888,16 @@ a.a-card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; 
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: var(--summary-padding) var(--request-inset);
   min-height: 54px; border-radius: inherit;
-  font: 600 var(--fs-h3)/1.15 var(--font-serif);
 }
 @media (max-width: 767.98px) {
   #requests details > summary { --summary-padding: 10px; }
 }
 #requests details > summary:focus-visible { outline-color: var(--navy); outline-offset: -4px; }
+#requests details > summary,
+.session-details .acc__title { font: 600 var(--fs-h3)/1.15 var(--font-serif); }
 #requests details > summary h3 { margin: 0; font: inherit; color: inherit; }
 #requests details > summary .acc__chev,
+.session-details .acc__chev,
 .first-consultation__toggle .acc__chev { width: 24px; height: 24px; box-shadow: none; }
 @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
   @media (prefers-reduced-motion: no-preference) {
