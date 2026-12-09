@@ -633,8 +633,9 @@ html:has(.collage-story) {
 
   .collage-about__prose {
     grid-column: 1;
-    justify-content: flex-start;
-    gap: 1.15em;
+    justify-content: center;
+    font-size: var(--t-lg);
+    line-height: 1.5;
   }
 
   .collage-about .collage-topics {
