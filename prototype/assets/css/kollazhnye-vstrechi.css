@@ -20,11 +20,19 @@ html:has(.collage-story) {
   overflow-y: auto;
 }
 
+.collage-page {
+  --collage-paper: #f7f1e7;
+}
+
 .collage-page .site-footer {
+  --footer-fade: clamp(2rem, 5vw, 4.5rem);
+  background: linear-gradient(to bottom, var(--collage-paper), var(--navy-lo) var(--footer-fade));
+  padding-top: calc(32px + var(--footer-fade));
   padding-bottom: 28px;
 }
 
 .collage-story {
+  --paper: var(--collage-paper);
   --wash: url("../img/kollazhnye-vstrechi/wash.webp");
   --band-space: clamp(3rem, 7vw, 6rem);
   padding-block: 0;
@@ -147,7 +155,6 @@ html:has(.collage-story) {
 
 .collage-map {
   padding-block: 1.1rem;
-  border-block: 1px solid var(--line);
 }
 
 .collage-story .collage-map__label {
@@ -214,20 +221,11 @@ html:has(.collage-story) {
   position: relative;
   isolation: isolate;
   padding-block: var(--band-space);
-}
-
-.collage-band--about,
-.collage-band--program,
-.collage-band--details {
-  border-top: 1px solid var(--line);
+  --band-fade: clamp(3rem, 9vw, 8rem);
 }
 
 .collage-band--about {
   margin-top: clamp(2rem, 5vw, 4rem);
-}
-
-.collage-band--method {
-  background: var(--paper) url("../img/kollazhnye-vstrechi/method-paper.webp") center / cover no-repeat;
 }
 
 .collage-method {
@@ -255,12 +253,19 @@ html:has(.collage-story) {
 }
 
 
-.collage-band--host {
-  background-color: color-mix(in srgb, var(--paper) 70%, var(--paper-2));
+.collage-band--about,
+.collage-band--method,
+.collage-band--program,
+.collage-band--host,
+.collage-band--details,
+.collage-signup {
+  --band-background: var(--wash) right top / cover no-repeat;
 }
 
 .collage-band--about::before,
+.collage-band--method::before,
 .collage-band--program::before,
+.collage-band--host::before,
 .collage-band--details::before,
 .collage-signup::before {
   content: "";
@@ -269,9 +274,19 @@ html:has(.collage-story) {
   pointer-events: none;
   inset: 0;
   opacity: .52;
-  background: var(--wash) right top / 100% auto no-repeat;
-  mix-blend-mode: multiply;
-  mask-image: linear-gradient(#000, transparent 80%);
+  background: var(--band-background);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--band-fade),
+    #000 calc(100% - var(--band-fade)), transparent);
+}
+
+.collage-band--method::before {
+  --band-background: url("../img/kollazhnye-vstrechi/method-paper.webp") center / cover no-repeat;
+  opacity: 1;
+}
+
+.collage-band--host::before {
+  --band-background: color-mix(in srgb, var(--paper) 70%, var(--paper-2));
+  opacity: 1;
 }
 
 .collage-band--program::before {
@@ -476,7 +491,6 @@ html:has(.collage-story) {
 }
 
 .collage-signup::before {
-  background-size: cover;
   opacity: .55;
   mask-image: linear-gradient(transparent, #000 42%, #000 58%, transparent);
 }
