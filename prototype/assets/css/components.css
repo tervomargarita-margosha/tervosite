@@ -340,7 +340,7 @@
     background: url("../img/video-section-mobile.webp") center bottom / min(100%, 630px) auto no-repeat;
     mask-image: linear-gradient(transparent 17%, #000 53%);
   }
-  .video-section .video-layout__text { margin-top: clamp(16px, 7vw, 48px); }
+  .video-section .video-layout__text { margin-top: clamp(16px, 7vw, 48px); margin-inline-start: clamp(16px, 5vw, 26px); }
 }
 .video-stage { position: relative; width: min(236px, 100%); aspect-ratio: 9 / 16; margin-inline: auto; border-radius: 26px; }
 .video-frame {
@@ -379,7 +379,7 @@
     background-size: cover;
   }
   .video-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .video-layout__text { margin: clamp(85px, 12vw, 175px) 0 0 clamp(70px, 10vw, 145px); }
+  .video-layout__text { margin: clamp(85px, 12vw, 175px) 0 0 clamp(90px, 12vw, 170px); }
 }
 
 /* ---------- с чем можно прийти ---------- */
