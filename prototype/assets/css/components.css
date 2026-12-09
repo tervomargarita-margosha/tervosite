@@ -428,8 +428,8 @@ html.is-request-panel-toggling { overflow-anchor: none; }
 @media (min-width: 1024px) {
   #requests > .container, #qualification > .container { max-width: calc(800px + 2 * var(--pad-x)); }
 }
+.home-main > .section > .container > h2 { font-size: clamp(30px, 26px + 0.9vw, 38px); }
 #req-title, #qual-title, #terms-title, #values-title, #sess-title {
-  font-size: clamp(30px, 26px + 0.9vw, 38px);
   line-height: 1.15;
   margin-bottom: clamp(16px, 2vw, 24px);
 }
