@@ -212,12 +212,12 @@
   html { scroll-padding-top: 96px; }
   body { overflow-x: clip; }
   .site-header { position: sticky; top: 0; }
-  .site-header__bar { padding: 12px var(--pad-x); }
+  .site-header__bar { padding: 12px clamp(24px, 15vw - 156px, var(--pad-x)); }
   .js .menu-toggle { display: none; }
-  .site-nav { display: flex; align-items: center; gap: clamp(16px, 2vw, 32px); }
-  .site-nav ul { display: flex; align-items: center; gap: clamp(14px, 1.5vw, 26px); }
-  .site-nav li a { display: block; font-size: 15px; padding: 10px 0; line-height: 1.3; }
+  .site-nav, .site-nav ul { display: flex; align-items: center; gap: clamp(12px, 4vw - 36px, 24px); }
+  .site-nav li a { display: block; font-size: 15px; padding: 10px 0; line-height: 1.3; white-space: nowrap; }
   .site-nav .btn, .brand { flex-shrink: 0; }
+  .site-nav .btn { padding-inline: clamp(16px, 5vw - 44px, 28px); white-space: nowrap; }
 }
 .no-cta .site-nav .btn, .no-cta .sticky-cta { display: none !important; }
 

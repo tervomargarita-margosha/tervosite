@@ -26,10 +26,25 @@ def render(name, page):
     root = "../" * depth
     home = root or "./"
     key = rel.as_posix()
+    is_collage = key == "kollazhnye-vstrechi/index.html"
     html = (PARTS / f"{name}.html").read_text(encoding="utf-8").rstrip("\n")
+    if name == "footer":
+        html, sticky_cta = html.split("\n<!-- @sticky-cta -->\n", 1)
+        if not is_collage:
+            html += "\n" + sticky_cta
     html = re.sub(r"\{\{cur:([^}]+)\}\}",
                   lambda m: ' aria-current="page"' if key.startswith(m.group(1)) else "", html)
-    return html.replace("{{root}}", root).replace("{{home}}", home)
+    values = {
+        "root": root,
+        "home": home,
+        "skip_text": "Перейти к содержанию" if is_collage else "К содержанию",
+        "booking_url": "#signup" if is_collage else f"{home}#contact",
+        "booking_text": "Записаться на встречу" if is_collage else "Записаться",
+        "office_label": "Кабинет для консультаций" if is_collage else "Кабинет",
+    }
+    for token, value in values.items():
+        html = html.replace("{{" + token + "}}", value)
+    return html
 
 
 def main():
