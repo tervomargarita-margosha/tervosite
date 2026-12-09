@@ -456,6 +456,10 @@ html:has(.collage-story) {
   border-radius: 6px;
 }
 
+.collage-story #faq .acc__chev {
+  box-shadow: none;
+}
+
 .collage-story #faq .acc__body::before {
   border-color: var(--line);
 }
