@@ -251,8 +251,7 @@ html:has(.collage-story) {
 }
 
 
-.collage-band--host,
-.collage-signup {
+.collage-band--host {
   background-color: color-mix(in srgb, var(--paper) 70%, var(--paper-2));
 }
 
@@ -468,15 +467,14 @@ html:has(.collage-story) {
   margin-bottom: 0;
 }
 
-.collage-signup::before {
-  background-size: cover;
-  opacity: .8;
-  mask-image: linear-gradient(transparent, #000 22%, #000 83%, transparent);
+.collage-signup {
+  padding-block: clamp(1.5rem, 3vw, 2.75rem);
 }
 
-.collage-signup__summary {
-  color: var(--terra-d);
-  font: 600 var(--t-sm)/1.5 var(--f-ui);
+.collage-signup::before {
+  background-size: cover;
+  opacity: .55;
+  mask-image: linear-gradient(transparent, #000 42%, #000 58%, transparent);
 }
 
 .collage-signup__links,
@@ -487,7 +485,7 @@ html:has(.collage-story) {
 }
 
 .collage-message {
-  margin-block: 1.35rem;
+  margin: 1.35rem 0 0;
   padding: clamp(.9rem, 3vw, 1.45rem);
   border: 1px solid var(--line);
   border-radius: 6px;
