@@ -655,7 +655,9 @@ html:has(.doc-viewer[open]) { overflow: hidden; }
 /* ---------- ценности ---------- */
 #how > .container { max-width: calc(900px + 2 * var(--pad-x)); }
 .values-list { display: grid; gap: 22px; }
-.value { min-width: 0; font-size: clamp(15px, 14px + .2vw, 17px); line-height: 1.6; }
+.value { min-width: 0; }
+.value, .values-links .link-action { font-size: clamp(15px, 14px + .2vw, 17px); line-height: 1.6; }
+.values-links .link-action { font-weight: inherit; }
 .value h3 { margin-bottom: 8px; font-weight: 600; font-size: clamp(23px, 22px + .35vw, 27px); }
 .value .value__note { margin-top: 8px; font-size: .9em; }
 .values-links { display: flex; flex-wrap: wrap; column-gap: 24px; margin-top: 20px; }
