@@ -29,7 +29,7 @@
 <script src="../assets/js/main.js?v=diploma-viewer" defer></script>
 <!-- /@head -->
 <link rel="stylesheet" href="../assets/css/gestalt-paged.css?v=full-width-return">
-<link rel="stylesheet" href="../assets/css/kollazhnye-vstrechi.css?v=copy-label">
+<link rel="stylesheet" href="../assets/css/kollazhnye-vstrechi.css?v=host-portrait">
 <script src="../assets/js/kollazhnye-vstrechi.js?v=ochre-watercolor" defer></script>
 </head>
 <!-- При отмене указать data-event-state="cancelled", добавить согласованный текст в data-event-cancellation и обновить метаданные. -->
@@ -236,14 +236,17 @@
       <div class="collage-shell collage-split">
         <h2 class="gs-h2" id="host-title">Кто проводит встречу</h2>
         <figure class="collage-host__portrait">
-          <img src="../assets/img/kollazhnye-vstrechi/host.webp" width="2048" height="1365" alt="Маргарита Терво, ведущая коллажной встречи." loading="lazy" decoding="async">
+          <picture>
+            <source media="(min-width: 901px)" srcset="../assets/img/kollazhnye-vstrechi/host-shoulders.webp" width="1170" height="1080">
+            <img src="../assets/img/kollazhnye-vstrechi/host.webp" width="2048" height="1365" alt="Маргарита Терво, ведущая коллажной встречи." loading="lazy" decoding="async">
+          </picture>
         </figure>
         <div class="gs-prose">
           <h3>Маргарита Терво</h3>
-          <p class="collage-small">Психолог, ведущая встречи</p>
-          <p>Я Марго. Окончила факультет психологии СПбГУ с отличием, сейчас учусь в Московском гештальт институте. А ещё я очень люблю людей, коллажи и всякие эксперименты, в которых появляется возможность по-новому познакомиться с собой и окружающими.</p>
+          <p class="collage-small collage-host__type">Психолог, ведущая встречи</p>
+          <p>Я Марго. Окончила факультет психологии СПбГУ, сейчас учусь в Московском гештальт институте. А ещё я очень люблю людей, коллажи и всякие эксперименты, в которых появляется возможность по-новому познакомиться с собой и окружающими.</p>
           <p>Это первая встреча в таком формате, и мне самой очень любопытно, какой она получится. Я подготовлю материалы и программу, помогу нам познакомиться и буду следить за тем, чтобы наши договорённости соблюдались. Мне хочется оставить достаточно места для того, что каждая из вас привнесёт в этот вечер.</p>
-          <ul class="collage-text-links" role="list">
+          <ul class="collage-text-links collage-host__type" role="list">
             <li><a href="../obo-mne/">Подробнее обо мне</a></li>
             <li><a href="../obrazovanie/">Образование и документы</a></li>
           </ul>

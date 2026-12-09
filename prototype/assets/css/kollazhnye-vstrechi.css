@@ -49,6 +49,10 @@ html:has(.collage-story) {
   font: 400 var(--t-sm)/1.6 var(--f-ui);
 }
 
+.collage-story .collage-host__type {
+  font: 400 var(--t-sm)/1.6 var(--f-ui);
+}
+
 .collage-story .crumbs a,
 .collage-story .crumbs li + li::before,
 .collage-story a:not(.btn, .gs-door) {
@@ -676,6 +680,23 @@ html:has(.collage-story) {
   .collage-band--host .collage-split {
     grid-template-columns: minmax(0, 4.7fr) minmax(0, 7fr);
     row-gap: 1.5rem;
+  }
+
+  .collage-host__portrait {
+    position: relative;
+    align-self: stretch;
+  }
+
+  .collage-host__portrait picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  .collage-host__portrait img {
+    width: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
   }
 
   .collage-method {
