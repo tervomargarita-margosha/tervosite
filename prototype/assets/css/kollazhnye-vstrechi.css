@@ -415,18 +415,26 @@ html:has(.collage-story) {
   margin-bottom: 0;
 }
 
+.collage-program {
+  position: relative;
+  isolation: isolate;
+}
+
 .collage-program__art {
-  width: min(100%, 17.5rem);
-  margin: 1.75rem auto 0;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  margin: 0;
+  opacity: .24;
+  pointer-events: none;
 }
 
 .collage-program__art img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  opacity: .76;
-  filter: saturate(.72) contrast(.9);
-  mask-image: linear-gradient(to right, transparent, #000 11% 89%, transparent),
-              linear-gradient(transparent, #000 9% 91%, transparent);
-  mask-composite: intersect;
+  height: 100%;
+  object-fit: contain;
 }
 
 .collage-timeline[role="list"] {
@@ -713,15 +721,9 @@ html:has(.collage-story) {
     position: relative;
     grid-column: 2;
     grid-row: 2 / 4;
-    width: 100%;
-    margin: .45rem 0 0;
-  }
-
-  .collage-program__art img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    object-fit: contain;
+    inset: auto;
+    margin: -1.5rem calc(-1 * var(--gut)) -1.5rem -2rem;
+    opacity: 1;
   }
 
   .collage-band--host .collage-split {
