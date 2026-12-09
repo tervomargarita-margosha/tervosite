@@ -735,6 +735,8 @@ html:has(.doc-viewer[open]) { overflow: hidden; }
   .prices .price { grid-template-rows: subgrid; grid-row: span 2; }
 }
 .price__sub { display: block; font-size: var(--fs-small); line-height: 1.5; color: var(--text-muted); }
+.price__route { width: fit-content; text-decoration: underline; text-underline-offset: .18em; }
+.price__route:hover { color: var(--navy); }
 .price__val {
   margin: 0; white-space: nowrap; color: var(--bronze-text);
   font: 700 clamp(22px, 20px + .35vw, 26px)/1.15 var(--font-serif);
