@@ -492,9 +492,14 @@ html:has(.collage-story) {
   background: color-mix(in srgb, var(--paper) 90%, #fff);
 }
 
+.collage-message :is(.collage-message__label, .copy-btn) {
+  font-family: var(--f-ui);
+  font-size: 14px;
+  font-weight: 400;
+}
+
 .collage-message__label {
   color: var(--ink-soft);
-  font: 600 var(--t-sm)/1.5 var(--f-ui);
 }
 
 .collage-copy {
