@@ -607,46 +607,27 @@ html:has(.collage-story) {
 }
 
 @media (min-width: 901px) {
-  .collage-about {
-    --column-gap: clamp(2rem, 5vw, 4.5rem);
-    display: grid;
-    grid-template-columns: minmax(0, 44ch) minmax(0, 1fr);
-    gap: var(--column-gap);
-  }
-
-  .collage-about__prose,
-  .collage-about .collage-topics {
-    grid-row: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-width: 0;
-  }
-
+  .collage-band--about .collage-chapter,
   .collage-about__prose {
-    grid-column: 1;
-    justify-content: center;
-    font-size: var(--t-lg);
-    line-height: 1.5;
-  }
-
-  .collage-about .collage-topics {
-    grid-column: 2;
-    position: relative;
-    margin-top: 0;
-  }
-
-  .collage-about .collage-topics::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: calc(-.5 * var(--column-gap));
-    width: 1px;
-    background: color-mix(in srgb, var(--terra-d) 28%, transparent);
+    max-width: 41rem;
+    margin-inline: auto;
   }
 
   .collage-about__prose p {
     margin-bottom: 0;
+  }
+
+  .collage-about .collage-topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .collage-about .collage-topics li {
+    display: block;
+  }
+
+  .collage-about .collage-topics img {
+    width: 6rem;
+    margin-bottom: .5rem;
   }
 
   .collage-hero {
