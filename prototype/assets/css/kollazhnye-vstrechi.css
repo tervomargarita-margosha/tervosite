@@ -228,6 +228,65 @@ html:has(.collage-story) {
   margin-top: clamp(2rem, 5vw, 4rem);
 }
 
+.collage-conor {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-inline-start: .25rem;
+  padding: 2px;
+  vertical-align: middle;
+  border: 1px solid var(--terra);
+  border-radius: 50%;
+  background: var(--paper);
+  cursor: zoom-in;
+}
+
+.collage-conor img {
+  border-radius: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collage-conor:hover::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: auto auto calc(100% + .5rem) 0;
+    width: 13rem;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: var(--paper) url("../img/kollazhnye-vstrechi/conor.webp") center / cover;
+    box-shadow: 0 8px 24px #2d28234d;
+    pointer-events: none;
+  }
+}
+
+.collage-conor-preview {
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 2px solid var(--paper);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.collage-conor-preview::backdrop {
+  background: #2d282366;
+}
+
+.collage-conor-preview button {
+  position: absolute;
+  inset: .35rem .35rem auto auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.5rem/1 var(--f-ui);
+}
+
 .collage-method {
   --method-column-gap: clamp(1.5rem, 4.5vw, 4.5rem);
   display: grid;

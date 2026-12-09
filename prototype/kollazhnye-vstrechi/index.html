@@ -29,7 +29,7 @@
 <script src="../assets/js/main.js?v=diploma-viewer" defer></script>
 <!-- /@head -->
 <link rel="stylesheet" href="../assets/css/gestalt-paged.css?v=full-width-return">
-<link rel="stylesheet" href="../assets/css/kollazhnye-vstrechi.css?v=section-fades">
+<link rel="stylesheet" href="../assets/css/kollazhnye-vstrechi.css?v=conor-preview">
 <script src="../assets/js/kollazhnye-vstrechi.js?v=ochre-watercolor" defer></script>
 </head>
 <!-- При отмене указать data-event-state="cancelled", добавить согласованный текст в data-event-cancellation и обновить метаданные. -->
@@ -131,7 +131,15 @@
         <div class="collage-about">
           <div class="gs-prose collage-about__prose">
             <p>Мне давно интересно, как по-разному мы проживаем опыт быть женщиной. Какие представления о себе складывались у нас с детства, что мы переняли от женщин в своей семье, с чем из услышанного и увиденного согласны, а что со временем стали понимать совсем иначе. И как много разного может уживаться в каждой из нас.</p>
-            <p>Мне захотелось собраться небольшой компанией женщин и вместе поисследовать, как по-разному мы проживаем наш опыт - не для того чтобы прийти к общему ответу или создать очередное правило, а из большого любопытства к себе, друг к другу и к тому как оно есть на самом деле.</p>
+            <p>Мне захотелось собраться небольшой компанией женщин и вместе поисследовать, как по-разному мы проживаем наш опыт - не для того чтобы прийти к общему ответу или создать очередное правило, а из большого любопытства к себе, друг к другу и к тому как оно есть на самом деле.
+              <button class="collage-conor" type="button" popovertarget="conor-preview" aria-label="Увеличить фото Конора">
+                <img src="../assets/img/kollazhnye-vstrechi/conor.webp" width="447" height="447" alt="">
+              </button>
+            </p>
+            <div class="collage-conor-preview" id="conor-preview" popover>
+              <img src="../assets/img/kollazhnye-vstrechi/conor.webp" width="447" height="447" alt="Конор улыбается и показывает машинку для удаления катышков.">
+              <button type="button" popovertarget="conor-preview" popovertargetaction="hide" aria-label="Закрыть фото">×</button>
+            </div>
           </div>
           <ul class="collage-topics" role="list">
             <li>
