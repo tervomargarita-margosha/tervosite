@@ -780,10 +780,6 @@ html:has(.collage-story) {
 }
 
 @media (min-width: 1200px) {
-  .collage-program__art img {
-    object-fit: fill;
-  }
-
   .collage-method {
     grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
     row-gap: 1rem;
