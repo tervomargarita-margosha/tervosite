@@ -138,9 +138,7 @@ html:has(.collage-story) {
   width: calc(100% + var(--gut));
   max-width: 34rem;
   justify-self: center;
-  mask-image: linear-gradient(to right, transparent, #000 5%),
-              linear-gradient(#000 92%, transparent);
-  mask-composite: intersect;
+  mask-image: radial-gradient(ellipse 54% 58%, #000 54%, #000c 69%, #0006 84%, #0002 95%, transparent 103%);
 }
 
 .collage-hero__art img {
@@ -675,22 +673,21 @@ html:has(.collage-story) {
     --fade-length: calc(var(--fade-end) - var(--fade-start));
     position: absolute;
     z-index: -1;
-    inset: 3rem auto 1rem 0;
+    inset: 0 auto 0 0;
     max-width: none;
     width: var(--fade-end);
     mask-image: linear-gradient(to right, transparent, #0003 5%, #0009 11%, #000 22% var(--fade-start),
                 #000d calc(var(--fade-start) + .28 * var(--fade-length)),
                 #0006 calc(var(--fade-start) + .64 * var(--fade-length)), transparent),
-                linear-gradient(transparent, #000 9% 91%, transparent);
+                linear-gradient(transparent, #0003 6%, #000a 15%, #000 26% 73%, #000a 85%, #0003 94%, transparent);
     mask-composite: intersect;
   }
 
+  .collage-hero__art picture,
   .collage-hero__art img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: left center;
   }
 
   .collage-split {
