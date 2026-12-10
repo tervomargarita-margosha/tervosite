@@ -1,10 +1,15 @@
 # Публикация прототипа (папка prototype/) на GitHub Pages.
-# Запускается только вручную: Actions → «Опубликовать прототип» → Run workflow.
+# Запускается при изменениях сайта в main или вручную через Actions.
 # Перед первым запуском: Settings → Pages → Source: GitHub Actions.
 name: Опубликовать прототип
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'prototype/**'
+      - '.github/workflows/pages.yml'
 
 permissions:
   contents: read
