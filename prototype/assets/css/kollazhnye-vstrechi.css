@@ -755,7 +755,27 @@ html:has(.collage-story) {
   }
 
   .collage-method {
+    --method-heading-gap: 1.6rem;
     grid-template-columns: minmax(0, 7fr) minmax(0, 4.7fr);
+    row-gap: 0;
+  }
+
+  .collage-method .gs-h2 {
+    margin-bottom: var(--method-heading-gap);
+  }
+
+  .collage-method__body p:last-child {
+    margin-bottom: 1.15em;
+  }
+
+  .collage-method__note {
+    padding: 0;
+    border: 0;
+  }
+
+  .collage-story .collage-method__note p {
+    font: inherit;
+    color: inherit;
   }
 
   .collage-method .gs-h2,
@@ -785,7 +805,7 @@ html:has(.collage-story) {
 @media (min-width: 1200px) {
   .collage-method {
     grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
-    row-gap: 1rem;
+    --method-heading-gap: 1rem;
   }
 }
 
