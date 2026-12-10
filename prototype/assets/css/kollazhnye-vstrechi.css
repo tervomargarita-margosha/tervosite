@@ -491,11 +491,19 @@ html:has(.collage-story) {
   align-self: start;
 }
 
-.collage-host__portrait img,
-.collage-gallery img {
+.collage-host__portrait img {
   width: 100%;
   height: auto;
   border-radius: 4px;
+}
+
+.collage-gallery img {
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(ellipse 70% 74% at 49% 52%, #000 43%, #000e 59%, #0006 77%, transparent 97%),
+              linear-gradient(to right, transparent, #000 13% 87%, transparent),
+              linear-gradient(transparent, #000 14% 85%, transparent);
+  mask-composite: intersect;
 }
 
 .collage-gallery {
@@ -676,7 +684,7 @@ html:has(.collage-story) {
     inset: 0 auto 0 0;
     max-width: none;
     width: var(--fade-end);
-    mask-image: linear-gradient(to right, transparent, #0003 5%, #0009 11%, #000 22% var(--fade-start),
+    mask-image: linear-gradient(to right, #000 0 var(--fade-start),
                 #000d calc(var(--fade-start) + .28 * var(--fade-length)),
                 #0006 calc(var(--fade-start) + .64 * var(--fade-length)), transparent),
                 linear-gradient(transparent, #0003 6%, #000a 15%, #000 26% 73%, #000a 85%, #0003 94%, transparent);
@@ -684,6 +692,18 @@ html:has(.collage-story) {
   }
 
   .collage-hero__art picture,
+  .collage-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 8% auto 4% 0;
+    width: min(70%, 65rem);
+    background: var(--wash) left center / cover no-repeat;
+    opacity: .42;
+    mask-image: radial-gradient(ellipse at 30% 54%, #000 15%, transparent 72%);
+  }
+
   .collage-hero__art img {
     display: block;
     width: 100%;
