@@ -719,6 +719,20 @@ html:has(.collage-story) {
     grid-template-columns: minmax(0, 7fr) minmax(0, 4.7fr);
   }
 
+  .collage-details .collage-gallery {
+    position: relative;
+    align-self: stretch;
+  }
+
+  .collage-details .collage-gallery img {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: -10%;
+    width: 120%;
+    max-width: none;
+    transform: translateY(-11%);
+  }
+
   .collage-program {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 4.7fr);
