@@ -115,6 +115,12 @@ html:has(.collage-story) {
   margin-inline-end: .8rem;
 }
 
+.collage-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
 .collage-story .collage-button {
   border-radius: 6px;
   background: var(--ink);
@@ -611,8 +617,8 @@ html:has(.collage-story) {
   color: var(--terra-d);
 }
 
-.collage-story .collage-credit {
-  margin: 2rem 0 0;
+.collage-signup__announcements {
+  margin-top: 1.35rem;
 }
 
 @media (min-width: 641px) {
@@ -671,7 +677,8 @@ html:has(.collage-story) {
     font-size: clamp(3.4rem, 1.35rem + 4.8vw, 5.5rem);
   }
 
-  .collage-hero__facts {
+  .collage-hero__facts,
+  .collage-hero__actions {
     justify-content: flex-end;
   }
 

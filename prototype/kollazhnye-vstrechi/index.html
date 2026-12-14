@@ -29,7 +29,7 @@
 <script src="../assets/js/main.js?v=diploma-viewer" defer></script>
 <!-- /@head -->
 <link rel="stylesheet" href="../assets/css/gestalt-paged.css?v=full-width-return">
-<link rel="stylesheet" href="../assets/css/kollazhnye-vstrechi.css?v=studio-alignment">
+<link rel="stylesheet" href="../assets/css/kollazhnye-vstrechi.css?v=announcements">
 <script src="../assets/js/kollazhnye-vstrechi.js?v=ochre-watercolor" defer></script>
 </head>
 <!-- При отмене указать data-event-state="cancelled", добавить согласованный текст в data-event-cancellation и обновить метаданные. -->
@@ -77,7 +77,10 @@
               <li><span class="nw"><time datetime="2026-12-19T17:00:00+03:00">17:00</time>-<time id="event-end" datetime="2026-12-19T21:00:00+03:00">21:00</time></span></li>
               <li>Санкт-Петербург</li>
             </ul>
-            <a class="btn collage-button" href="#details" data-event-open>Условия и запись<span aria-hidden="true">↓</span></a>
+            <div class="collage-hero__actions">
+              <a class="btn collage-button" href="#details" data-event-open>Условия и запись<span aria-hidden="true">↓</span></a>
+              <a class="btn collage-button" href="https://t.me/+En4u0WzDtURlZjFi" title="Если дата или тема вам не совсем подходят, вы можете вступить в чат с анонсами и посетить следующие встречи.">Анонсы в&nbsp;Телеграме</a>
+            </div>
             <p class="collage-hero__status" data-event-past hidden>Встреча завершилась</p>
             <p class="collage-hero__status" data-event-cancellation></p>
           </div>
@@ -312,6 +315,10 @@
             <p class="copy-status" role="status"></p>
           </div>
         </div>
+        <div class="collage-signup__announcements">
+          <p>Если формат встречи вам интересен, но&nbsp;дата или тема не&nbsp;подходят, вы&nbsp;можете вступить в&nbsp;чат с&nbsp;анонсами и&nbsp;посетить следующие встречи.</p>
+          <a class="btn collage-button" href="https://t.me/+En4u0WzDtURlZjFi">Вступить в&nbsp;чат с&nbsp;анонсами</a>
+        </div>
       </div>
     </section>
 
@@ -376,7 +383,6 @@
             <div class="acc__body"><p>В начале встречи я уточню, кому комфортно, чтобы я фотографировала, а кому нет. И постараюсь, чтобы в кадр не попадали те, кому этого не хотелось бы. После встречи я выложу фотографии в общий чат, и там можно будет озвучить своё отношение к публикации фотографий с вами. Та же схема работает для каждой участницы.</p></div>
           </details>
         </div>
-        <p class="collage-small collage-credit">Иллюстрации созданы с помощью ИИ.</p>
       </div>
     </section>
   </article>
