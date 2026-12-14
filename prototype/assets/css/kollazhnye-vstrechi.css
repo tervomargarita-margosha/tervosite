@@ -116,9 +116,35 @@ html:has(.collage-story) {
 }
 
 .collage-hero__actions {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: .75rem;
+}
+
+.collage-hero__tooltip {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 100%;
+  inset-inline-end: 0;
+  max-width: min(100%, 21rem);
+  padding: .75rem 1rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 .875rem/1.45 var(--f-ui);
+  text-align: start;
+}
+
+.collage-hero__announcements > a:focus-visible + .collage-hero__tooltip:not([hidden]) {
+  display: block;
+}
+
+@media (hover: hover) {
+  .collage-hero__announcements:hover .collage-hero__tooltip:not([hidden]) {
+    display: block;
+  }
 }
 
 .collage-story .collage-button {

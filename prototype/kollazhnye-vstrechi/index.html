@@ -29,8 +29,8 @@
 <script src="../assets/js/main.js?v=diploma-viewer" defer></script>
 <!-- /@head -->
 <link rel="stylesheet" href="../assets/css/gestalt-paged.css?v=full-width-return">
-<link rel="stylesheet" href="../assets/css/kollazhnye-vstrechi.css?v=announcements">
-<script src="../assets/js/kollazhnye-vstrechi.js?v=ochre-watercolor" defer></script>
+<link rel="stylesheet" href="../assets/css/kollazhnye-vstrechi.css?v=announcements-tooltip">
+<script src="../assets/js/kollazhnye-vstrechi.js?v=announcements-tooltip" defer></script>
 </head>
 <!-- При отмене указать data-event-state="cancelled", добавить согласованный текст в data-event-cancellation и обновить метаданные. -->
 <body class="collage-page" data-event-state="open">
@@ -79,7 +79,10 @@
             </ul>
             <div class="collage-hero__actions">
               <a class="btn collage-button" href="#details" data-event-open>Условия и запись<span aria-hidden="true">↓</span></a>
-              <a class="btn collage-button" href="https://t.me/+En4u0WzDtURlZjFi" title="Если дата или тема вам не совсем подходят, вы можете вступить в чат с анонсами и посетить следующие встречи.">Анонсы в&nbsp;Телеграме</a>
+              <div class="collage-hero__announcements">
+                <a class="btn collage-button" href="https://t.me/+En4u0WzDtURlZjFi" aria-describedby="announcements-tooltip">Чат с&nbsp;анонсами встреч</a>
+                <span class="collage-hero__tooltip" id="announcements-tooltip" role="tooltip">Если дата или тема вам не&nbsp;совсем подходят, вы&nbsp;можете вступить в&nbsp;чат с&nbsp;анонсами и&nbsp;посетить следующие встречи.</span>
+              </div>
             </div>
             <p class="collage-hero__status" data-event-past hidden>Встреча завершилась</p>
             <p class="collage-hero__status" data-event-cancellation></p>

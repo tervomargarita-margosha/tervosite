@@ -3,6 +3,15 @@
 
   const titleLine = document.querySelector(".collage-hero__title-line");
   const hero = titleLine.closest(".collage-hero");
+  const tooltip = document.getElementById("announcements-tooltip");
+  const announcements = tooltip.parentElement;
+  const reopenTooltip = () => { tooltip.hidden = false; };
+  announcements.addEventListener("pointerenter", reopenTooltip);
+  announcements.addEventListener("focusin", reopenTooltip);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && tooltip.getClientRects().length) tooltip.hidden = true;
+  });
+
   const secondLetter = document.createRange();
   secondLetter.setStart(titleLine.firstChild, 1);
   secondLetter.setEnd(titleLine.firstChild, 2);
