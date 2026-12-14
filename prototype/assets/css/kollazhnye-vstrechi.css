@@ -123,18 +123,28 @@ html:has(.collage-story) {
 }
 
 .collage-hero__tooltip {
+  --tooltip-gap: .625rem;
   display: none;
   position: absolute;
   z-index: 2;
-  inset-block-end: 100%;
+  inset-block-end: calc(100% + var(--tooltip-gap));
   inset-inline-end: 0;
   max-width: min(100%, 21rem);
   padding: .75rem 1rem;
-  border-radius: 6px;
-  background: var(--ink);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 88%, transparent);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
   color: var(--paper);
   font: 400 .875rem/1.45 var(--f-ui);
   text-align: start;
+}
+
+/* Keep the tooltip open as the pointer crosses the gap. */
+.collage-hero__tooltip::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--tooltip-gap);
 }
 
 .collage-hero__announcements > a:focus-visible + .collage-hero__tooltip:not([hidden]) {
